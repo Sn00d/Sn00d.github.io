@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Σαν Σήμερα · Κατέβασε την εφαρμογή</title>
+<meta name="description" content="Τι συνέβη σαν σήμερα; Ιστορικά γεγονότα, γεννήσεις, θάνατοι και εορτές για κάθε μέρα του χρόνου.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Σαν Σήμερα">
+<meta property="og:description" content="Τι συνέβη σαν σήμερα; Ιστορικά γεγονότα, γεννήσεις, θάνατοι και εορτές για κάθε μέρα του χρόνου.">
+<meta property="og:image" content="https://sn00d.github.io/sansimera/icon.png">
+<meta property="og:url" content="https://sn00d.github.io/sansimera/get/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon.png">
+<style>
+:root { --bg:#faf8f3; --fg:#2b2622; --muted:#6b625a; --accent:#b55a37; --card:#ffffff; --line:#e7e1d8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#191614; --fg:#eee8e1; --muted:#a79d93; --accent:#e08a63; --card:#24201d; --line:#3a332e; } }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align:center; }
+main { max-width:420px; padding:32px 20px; }
+img { width:96px; height:96px; border-radius:22px; }
+h1 { font-family: Georgia, "Times New Roman", serif; color:var(--accent); font-size:34px; margin:16px 0 4px; }
+p { color:var(--muted); margin:0 0 28px; }
+.btn { display:block; margin:12px 0; padding:14px 18px; border-radius:12px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+.btn.alt { background:var(--card); color:var(--fg); border:1px solid var(--line); }
+small { display:block; margin-top:24px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../icon.png" alt="Σαν Σήμερα">
+  <h1>Σαν Σήμερα</h1>
+  <p>Ιστορικά γεγονότα, γεννήσεις, θάνατοι και εορτές για κάθε μέρα του χρόνου.</p>
+  <a class="btn" id="ios" href="https://apps.apple.com/app/id6760562109">Λήψη για iPhone</a>
+  <a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=nlgaming.sansimera&amp;hl=el">Λήψη για Android</a>
+  <small id="note"></small>
+</main>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var iosUrl = document.getElementById("ios").href;
+  var androidUrl = document.getElementById("android").href;
+  var isAndroid = /Android/i.test(ua);
+  // iPadOS 13+ reports itself as a Mac but has touch points.
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isAndroid) { location.replace(androidUrl); }
+  else if (isIOS) { location.replace(iosUrl); }
+  else { document.getElementById("note").textContent = "Άνοιξε αυτόν τον σύνδεσμο από το κινητό σου."; }
+})();
+</script>
+</body>
+</html>
